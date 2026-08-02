@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤝 Happy Friendship Day - Prank!</title>
+    <style>
+        :root {
+            --card-bg: rgba(255, 255, 255, 0.18);
+            --card-border: rgba(255, 255, 255, 0.35);
+            --text-dark: #2d1b4e;
+            --text-light: #fff;
+            --accent: #ff6b9d;
+            --accent2: #ff9a56;
+            --gold: #f0c060;
+            --green: #4ecb71;
+            --red: #ff4d6a;
+            --blue: #5b8def;
+            --purple: #a855f7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', 'Noto Sans', system-ui, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ff6b9d, #ff9a56, #fecf6f, #a78bfa, #5eead4, #ff6b9d);
+            background-size: 400% 400%;
+            animation: gradientShift 12s ease infinite;
+            overflow-x: hidden;
+            position: relative;
+            padding: 16px;
+        }
+
+        @keyframes gradientShift {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            25% {
+                background-position: 100% 0%;
+            }
+            50% {
+                background-position: 100% 100%;
+            }
+            75% {
+                background-position: 0% 100%;
+            }
+        }
+
+        /* Floating emojis container */
+        .floating-emojis {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .floating-emoji {
+            position: absolute;
+            font-size: 2rem;
+            animation: floatUp var(--dur) linear infinite;
+            animation-delay: var(--delay);
+            left: var(--x);
+            opacity: 0.55;
+            bottom: -60px;
+            user-select: none;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0.55;
+            }
+            30% {
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-45vh) translateX(40px) rotate(20deg);
+                opacity: 0.5;
+            }
+            75% {
+                transform: translateY(-75vh) translateX(-30px) rotate(-15deg);
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(-105vh) translateX(15px) rotate(5deg);
+                opacity: 0;
+            }
+        }
+
+        /* Confetti canvas */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 99;
+            display: none;
+        }
+
+        /* Main wrapper */
+        .main-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 460px;
+            perspective: 1000px;
+        }
+
+        /* Glass card */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1.5px solid var(--card-border);
+            border-radius: 24px;
+            padding: 32px 24px;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+            text-align: center;
+            transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: cardIn 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+            position: relative;
+        }
+        @keyframes cardIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.92);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .glass-card.card-exit {
+            animation: cardOut 0.35s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+        }
+        @keyframes cardOut {
+            to {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.9);
+            }
+        }
+
+        /* Screen containers */
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+        .screen.active {
+            display: flex;
+        }
+
+        /* Titles */
+        .screen-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            line-height: 1.3;
+        }
+        .screen-subtitle {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            line-height: 1.6;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+            background: rgba(0, 0, 0, 0.12);
+            padding: 14px 16px;
+            border-radius: 14px;
+        }
+        .typing-text {
+            display: inline;
+            border-right: 2px solid #fff;
+            animation: blinkCursor 0.7s infinite;
+        }
+        @keyframes blinkCursor {
+            0%,
+            100% {
+                border-color: #fff;
+            }
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.3px;
+            min-width: 140px;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #ff5e8a, #ff7b5a);
+            color: #fff;
+            box-shadow: 0 6px 24px rgba(255, 94, 138, 0.45);
+            font-size: 1.15rem;
+            padding: 16px 34px;
+            animation: pulseBtn 2.2s ease-in-out infinite;
+        }
+        @keyframes pulseBtn {
+            0%,
+            100% {
+                box-shadow: 0 6px 24px rgba(255, 94, 138, 0.45);
+            }
+            50% {
+                box-shadow: 0 10px 38px rgba(255, 94, 138, 0.7), 0 0 0 14px rgba(255, 94, 138, 0.08);
+            }
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 12px 32px rgba(255, 94, 138, 0.6);
+        }
+        .btn-primary:active {
+            transform: scale(0.95);
+            transition: all 0.1s;
+        }
+
+        .btn-option {
+            background: rgba(255, 255, 255, 0.22);
+            color: #fff;
+            font-weight: 600;
+            padding: 14px 20px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 320px;
+            font-size: 1.05rem;
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            transition: all 0.25s;
+            text-align: center;
+        }
+        .btn-option:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(1.03);
+            border-color: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+        .btn-option:active {
+            transform: scale(0.94);
+        }
+        .btn-option.shake {
+            animation: shake 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+        }
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            15% {
+                transform: translateX(-12px);
+            }
+            30% {
+                transform: translateX(10px);
+            }
+            45% {
+                transform: translateX(-8px);
+            }
+            60% {
+                transform: translateX(6px);
+            }
+            75% {
+                transform: translateX(-3px);
+            }
+            90% {
+                transform: translateX(2px);
+            }
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.25);
+            color: #fff;
+            font-weight: 600;
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+        .btn-small {
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            border-radius: 30px;
+            min-width: auto;
+        }
+
+        /* Options grid */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            align-items: center;
+        }
+
+        /* Wrong answer display */
+        .wrong-answer-msg {
+            background: rgba(255, 70, 90, 0.2);
+            border: 2px dashed #ff4d6a;
+            border-radius: 16px;
+            padding: 16px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            display: none;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Popup overlay */
+        .popup-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 50;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.25s;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .popup-overlay.show {
+            display: flex;
+        }
+        .popup-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 28px 22px;
+            text-align: center;
+            max-width: 360px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            animation: bounceIn 0.45s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        @keyframes bounceIn {
+            from {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .popup-emoji {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .popup-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2d1b4e;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+        .popup-btn {
+            background: linear-gradient(135deg, #ff5e8a, #ff7b5a);
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .popup-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 94, 138, 0.5);
+        }
+
+        /* Certificate */
+        .certificate-card {
+            background: linear-gradient(180deg, #fffef8 0%, #fff8e8 50%, #fffef5 100%);
+            border: 4px double #d4a855;
+            border-radius: 16px;
+            padding: 24px 18px;
+            position: relative;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15), inset 0 0 0 6px #fef9e7, inset 0 0 0 9px #e8c97a;
+            text-align: center;
+            animation: certReveal 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        @keyframes certReveal {
+            from {
+                opacity: 0;
+                transform: scale(0.7) rotate(-5deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0);
+            }
+        }
+        .cert-seal {
+            font-size: 3.5rem;
+            position: absolute;
+            top: -28px;
+            right: -10px;
+            animation: sealStamp 0.5s 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55) both;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+        }
+        @keyframes sealStamp {
+            from {
+                opacity: 0;
+                transform: scale(3) rotate(-40deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(-8deg);
+            }
+        }
+        .cert-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #8b5e3c;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .cert-subtitle {
+            font-size: 0.85rem;
+            color: #a08060;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        .cert-award {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #c0392b;
+            margin: 8px 0;
+            line-height: 1.2;
+        }
+        .cert-emoji-big {
+            font-size: 3rem;
+            display: block;
+            margin: 6px 0;
+        }
+
+        /* Final message */
+        .final-msg {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 14px;
+            padding: 14px 16px;
+            color: #fff;
+            font-weight: 500;
+            line-height: 1.7;
+            font-size: 0.95rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        .final-msg span {
+            display: block;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #2d1b4e;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            z-index: 200;
+            pointer-events: none;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .glass-card {
+                padding: 24px 14px;
+                border-radius: 20px;
+            }
+            .screen-title {
+                font-size: 1.5rem;
+            }
+            .btn-option {
+                font-size: 0.95rem;
+                padding: 12px 16px;
+            }
+            .btn-primary {
+                font-size: 1rem;
+                padding: 14px 26px;
+            }
+            .certificate-card {
+                padding: 18px 12px;
+            }
+            .cert-award {
+                font-size: 1.4rem;
+            }
+            .floating-emoji {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Emojis Container -->
+    <div class="floating-emojis" id="floatingEmojis"></div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Popup Overlay -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-card">
+            <span class="popup-emoji" id="popupEmoji">😂</span>
+            <p class="popup-text" id="popupText"></p>
+            <button class="popup-btn" id="popupBtn" onclick="closePopup()">OK Samjha 😂</button>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+        <div class="glass-card" id="glassCard">
+
+            <!-- Screen 1: Welcome -->
+            <div class="screen active" id="screen1">
+                <div style="font-size:3.5rem;">🤝</div>
+                <h1 class="screen-title">Happy Friendship Day!</h1>
+                <p class="screen-subtitle" id="warningText">
+                    <span class="typing-text" id="typingTarget"></span>
+                </p>
+                <button class="btn btn-primary" onclick="goToScreen2()">
+                    👉 Main Asli Dost Hoon
+                </button>
+                <p style="color:rgba(255,255,255,0.6);font-size:0.8rem;margin-top:4px;">
+                    (Fake dost yahin ruk jaayein 😂)
+                </p>
+            </div>
+
+            <!-- Screen 2: Treat Bill -->
+            <div class="screen" id="screen2">
+                <div style="font-size:3rem;">🍕💸</div>
+                <h2 class="screen-title" style="font-size:1.5rem;">Treat ka bill kaun bharega? 😏</h2>
+                <div class="options-grid" id="optionsGrid2">
+                    <button class="btn btn-option" onclick="wrongAnswer(this)">🤣 Tu</button>
+                    <button class="btn btn-option" onclick="wrongAnswer(this)">😂 Main</button>
+                    <button class="btn btn-option" onclick="wrongAnswer(this)">💸 Split</button>
+                    <button class="btn btn-option" onclick="wrongAnswer(this)">🏃 Bhaag jao</button>
+                </div>
+                <div class="wrong-answer-msg" id="wrongMsg2">
+                    ❌ Wrong Answer! Tu hamesha bahana hi banata hai. 😂
+                </div>
+                <button class="btn btn-primary" id="btnAglaChallenge" style="display:none;" onclick="goToScreen3()">
+                    Agla Challenge ➡️
+                </button>
+            </div>
+
+            <!-- Screen 3: Friendship IQ Test -->
+            <div class="screen" id="screen3">
+                <div style="font-size:3rem;">🧠😂</div>
+                <h2 class="screen-title" style="font-size:1.4rem;">Friendship IQ Test</h2>
+                <p style="color:#fff;font-weight:600;font-size:1rem;">Sabse bada jhooth? 🤔</p>
+                <div class="options-grid" id="optionsGrid3">
+                    <button class="btn btn-option" onclick="iqAnswer(this, '😂 2 minute = 2 ghante!<br>Sabse purana bahana!<br>Tera record 3 saal purana hai!')">
+                        ⏰ Bas 2 minute mein aa raha hoon.
+                    </button>
+                    <button class="btn btn-option" onclick="iqAnswer(this, '🤣 Tera \'kal\' kabhi aaya hi nahi!<br>2015 se wait kar rahe hain!<br>Ab tak inflation bhi double ho gayi!')">
+                        💰 Kal paise de dunga.
+                    </button>
+                    <button class="btn btn-option" onclick="iqAnswer(this, '😜 \'Last game\' ke baad 10 aur games!<br>Raat 3 baje tak yahi bolta rahega!<br>Subah alarm bhi ro deta hai!')">
+                        🎮 Last game hai.
+                    </button>
+                    <button class="btn btn-option" onclick="iqAnswer(this, '🤪 5 minute = 5 ghante!<br>Screen time report expose karein?<br>Mummy ko screenshot bhej doon?')">
+                        📱 Main sirf 5 minute phone use karunga.
+                    </button>
+                </div>
+            </div>
+
+            <!-- Screen 4: Final Result -->
+            <div class="screen" id="screen4">
+                <div style="font-size:2.5rem;">🏆</div>
+                <h2 class="screen-title" style="font-size:1.3rem;">Congratulations!</h2>
+                <p style="color:#fff;font-weight:600;">You are officially certified as:</p>
+
+                <!-- Certificate -->
+                <div class="certificate-card">
+                    <span class="cert-seal">🏅</span>
+                    <div class="cert-title">🏛️ Official Certificate</div>
+                    <div class="cert-subtitle">Friendship Day 2026</div>
+                    <div class="cert-emoji-big">🥇</div>
+                    <div class="cert-award">World's Most<br>Dangerous Friend 🤣</div>
+                    <div style="font-size:0.75rem;color:#a08060;margin-top:6px;">
+                        Certified by: Dosti Investigation Bureau 🕵️
+                    </div>
+                    <div style="font-size:0.7rem;color:#c0a080;margin-top:2px;">
+                        Issued on: Friendship Day • Valid till next treat 😂
+                    </div>
+                </div>
+
+                <!-- Final Message -->
+                <div class="final-msg">
+                    <span>Happy Friendship Day ❤️</span>
+                    <span>Tu annoying hai.</span>
+                    <span>Tu pareshan karta hai.</span>
+                    <span>Tu treat kabhi nahi deta.</span>
+                    <span style="font-weight:700;font-size:1.05rem;">Lekin tere bina life boring hai. 😂🫂</span>
+                </div>
+
+                <!-- Buttons -->
+                <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                    <button class="btn btn-secondary" onclick="shareFriendship()">
+                        🎉 Share with Friends
+                    </button>
+                    <button class="btn btn-secondary" onclick="playAgain()">
+                        🔄 Play Again
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // ==================== AUDIO ENGINE ====================
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function getAudioCtx() {
+            if (!audioCtx) audioCtx = new AudioCtx();
+            return audioCtx;
+        }
+
+        function playBeep(freq, type = 'sine', duration = 0.15, vol = 0.08) {
+            try {
+                const ctx = getAudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(vol, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(ctx.currentTime);
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) { /* silent */ }
+        }
+
+        function playClick() { playBeep(800, 'sine', 0.1, 0.06);
+            playBeep(1000, 'sine', 0.08, 0.04); }
+
+        function playWrong() { playBeep(200, 'square', 0.3, 0.07);
+            playBeep(150, 'sawtooth', 0.35, 0.05); }
+
+        function playCelebrate() {
+            playBeep(523, 'sine', 0.12, 0.07);
+            setTimeout(() => playBeep(659, 'sine', 0.12, 0.07), 100);
+            setTimeout(() => playBeep(784, 'sine', 0.12, 0.07), 200);
+            setTimeout(() => playBeep(1047, 'sine', 0.2, 0.09), 300);
+        }
+
+        // ==================== FLOATING EMOJIS ====================
+        const floatingContainer = document.getElementById('floatingEmojis');
+        const emojiPool = ['😂', '🤣', '😜', '❤️', '🫂', '💸', '🍕', '🏃', '🤝', '🥇', '🏆', '🧠', '🎉', '💀', '😏', '🤪',
+            '🍔', '🎮', '📱', '⭐', '🔥', '💩', '👻', '🥳'
+        ];
+
+        function createFloatingEmoji() {
+            const el = document.createElement('span');
+            el.className = 'floating-emoji';
+            el.textContent = emojiPool[Math.floor(Math.random() * emojiPool.length)];
+            el.style.setProperty('--x', Math.random() * 90 + '%');
+            el.style.setProperty('--dur', (Math.random() * 8 + 7) + 's');
+            el.style.setProperty('--delay', Math.random() * 6 + 's');
+            el.style.fontSize = (Math.random() * 1.6 + 1.2) + 'rem';
+            floatingContainer.appendChild(el);
+
+            // Remove and recreate after animation
+            const totalDur = parseFloat(el.style.getPropertyValue('--dur')) + parseFloat(el.style.getPropertyValue(
+                '--delay'));
+            setTimeout(() => {
+                if (el.parentNode) el.remove();
+                createFloatingEmoji();
+            }, totalDur * 1000 + 500);
+        }
+
+        // Spawn initial emojis
+        for (let i = 0; i < 22; i++) {
+            setTimeout(() => createFloatingEmoji(), i * 250);
+        }
+
+        // ==================== CONFETTI ====================
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+        let confettiParticles = [];
+        let confettiRunning = false;
+        let confettiRAF = null;
+
+        function resizeConfettiCanvas() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfettiCanvas);
+        resizeConfettiCanvas();
+
+        function spawnConfetti(count = 180) {
+            const colors = ['#ff6b9d', '#ff9a56', '#fecf6f', '#5eead4', '#a78bfa', '#4ecb71',
+                '#ff4d6a', '#f0c060', '#5b8def', '#ff85a2', '#00e5ff', '#ffeb3b',
+                '#ff4081', '#7cffcb', '#ff6e40', '#e040fb'
+            ];
+            for (let i = 0; i < count; i++) {
+                confettiParticles.push({
+                    x: Math.random() * confettiCanvas.width,
+                    y: -20 - Math.random() * 100,
+                    w: Math.random() * 10 + 5,
+                    h: Math.random() * 6 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 5,
+                    vy: Math.random() * 4 + 2.5,
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 10,
+                    opacity: 0.9,
+                });
+            }
+        }
+
+        function animateConfetti() {
+            if (!confettiRunning) return;
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            let alive = false;
+            for (let p of confettiParticles) {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rotation += p.rotSpeed;
+                p.vy += 0.04; // gravity
+                p.opacity -= 0.002;
+                if (p.opacity <= 0 || p.y > confettiCanvas.height + 60) continue;
+                alive = true;
+                confettiCtx.save();
+                confettiCtx.globalAlpha = Math.max(0, p.opacity);
+                confettiCtx.translate(p.x, p.y);
+                confettiCtx.rotate((p.rotation * Math.PI) / 180);
+                confettiCtx.fillStyle = p.color;
+                confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                confettiCtx.restore();
+            }
+            if (!alive && confettiParticles.length > 0) {
+                confettiParticles = [];
+                confettiRunning = false;
+                confettiCanvas.style.display = 'none';
+            }
+            if (confettiRunning) {
+                confettiRAF = requestAnimationFrame(animateConfetti);
+            }
+        }
+
+        function startConfetti() {
+            confettiParticles = [];
+            confettiRunning = true;
+            confettiCanvas.style.display = 'block';
+            spawnConfetti(200);
+            if (confettiRAF) cancelAnimationFrame(confettiRAF);
+            confettiRAF = requestAnimationFrame(animateConfetti);
+            // Second wave
+            setTimeout(() => {
+                if (confettiRunning) spawnConfetti(120);
+            }, 800);
+            // Auto-stop after some time
+            setTimeout(() => {
+                confettiRunning = false;
+                if (confettiRAF) cancelAnimationFrame(confettiRAF);
+                confettiCanvas.style.display = 'none';
+                confettiParticles = [];
+            }, 7000);
+        }
+
+        // ==================== SCREEN MANAGEMENT ====================
+        const glassCard = document.getElementById('glassCard');
+        const screen1 = document.getElementById('screen1');
+        const screen2 = document.getElementById('screen2');
+        const screen3 = document.getElementById('screen3');
+        const screen4 = document.getElementById('screen4');
+        const wrongMsg2 = document.getElementById('wrongMsg2');
+        const btnAglaChallenge = document.getElementById('btnAglaChallenge');
+        const popupOverlay = document.getElementById('popupOverlay');
+        const popupEmoji = document.getElementById('popupEmoji');
+        const popupText = document.getElementById('popupText');
+        const toast = document.getElementById('toast');
+
+        let screen2Answered = false;
+        let screen3Answered = false;
+        let popupCallback = null;
+
+        function switchScreen(fromScreen, toScreen) {
+            playClick();
+            // Trigger card exit animation
+            glassCard.classList.add('card-exit');
+            setTimeout(() => {
+                fromScreen.classList.remove('active');
+                toScreen.classList.add('active');
+                glassCard.classList.remove('card-exit');
+                // Re-trigger entry animation
+                glassCard.style.animation = 'none';
+                glassCard.offsetHeight;
+                glassCard.style.animation = 'cardIn 0.6s cubic-bezier(0.22, 0.61, 0.36, 1)';
+            }, 300);
+        }
+
+        function goToScreen2() {
+            playClick();
+            switchScreen(screen1, screen2);
+            screen2Answered = false;
+            wrongMsg2.style.display = 'none';
+            btnAglaChallenge.style.display = 'none';
+            // Re-enable all option buttons
+            document.querySelectorAll('#optionsGrid2 .btn-option').forEach(b => {
+                b.disabled = false;
+                b.style.opacity = '1';
+                b.style.pointerEvents = 'auto';
+                b.classList.remove('shake');
+            });
+        }
+
+        function wrongAnswer(btnElement) {
+            if (screen2Answered) return;
+            screen2Answered = true;
+            playWrong();
+
+            // Shake all option buttons
+            document.querySelectorAll('#optionsGrid2 .btn-option').forEach(b => {
+                b.classList.add('shake');
+                b.style.opacity = '0.5';
+                b.style.pointerEvents = 'none';
+                b.disabled = true;
+            });
+
+            // Show wrong answer message
+            wrongMsg2.style.display = 'block';
+            wrongMsg2.style.animation = 'none';
+            wrongMsg2.offsetHeight;
+            wrongMsg2.style.animation = 'popIn 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55)';
+
+            // Show Agla Challenge button
+            setTimeout(() => {
+                btnAglaChallenge.style.display = 'inline-flex';
+                btnAglaChallenge.style.animation = 'none';
+                btnAglaChallenge.offsetHeight;
+                btnAglaChallenge.style.animation = 'popIn 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55)';
+            }, 500);
+        }
+
+        function goToScreen3() {
+            playClick();
+            switchScreen(screen2, screen3);
+            screen3Answered = false;
+            // Re-enable IQ option buttons
+            document.querySelectorAll('#optionsGrid3 .btn-option').forEach(b => {
+                b.disabled = false;
+                b.style.opacity = '1';
+                b.style.pointerEvents = 'auto';
+                b.classList.remove('shake');
+            });
+        }
+
+        function iqAnswer(btnElement, funnyMsg) {
+            if (screen3Answered) return;
+            screen3Answered = true;
+            playWrong();
+
+            // Shake the clicked button
+            btnElement.classList.add('shake');
+
+            // Disable all options
+            document.querySelectorAll('#optionsGrid3 .btn-option').forEach(b => {
+                b.style.opacity = '0.5';
+                b.style.pointerEvents = 'none';
+                b.disabled = true;
+            });
+
+            // Show popup
+            showPopup('🤣', funnyMsg, () => {
+                // After popup closes, go to final screen
+                setTimeout(() => goToFinalScreen(), 300);
+            });
+        }
+
+        function showPopup(emoji, msg, callback) {
+            popupEmoji.textContent = emoji;
+            popupText.innerHTML = msg;
+            popupCallback = callback;
+            popupOverlay.classList.add('show');
+            playBeep(400, 'triangle', 0.2, 0.05);
+        }
+
+        function closePopup() {
+            playClick();
+            popupOverlay.classList.remove('show');
+            if (popupCallback) {
+                const cb = popupCallback;
+                popupCallback = null;
+                setTimeout(cb, 200);
+            }
+        }
+
+        // Close popup on overlay click
+        popupOverlay.addEventListener('click', function(e) {
+            if (e.target === popupOverlay) {
+                closePopup();
+            }
+        });
+
+        function goToFinalScreen() {
+            switchScreen(screen3, screen4);
+            // Start confetti!
+            setTimeout(() => {
+                startConfetti();
+                playCelebrate();
+            }, 500);
+        }
+
+        function shareFriendship() {
+            playClick();
+            const shareText =
+                '🤝 Happy Friendship Day! 🏆\nMain officially certified hoon: World\'s Most Dangerous Friend 🤣\n\nTu bhi test de: [Link share karo ya site kholo] 😂🫂';
+
+            if (navigator.share && navigator.canShare) {
+                navigator.share({
+                    title: '🤝 Friendship Day Prank!',
+                    text: shareText,
+                }).catch(() => {
+                    copyToClipboard(shareText);
+                });
+            } else {
+                copyToClipboard(shareText);
+            }
+        }
+
+        function copyToClipboard(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast('✅ Copied! Ab WhatsApp pe bhejo! 📲');
+                }).catch(() => {
+                    showToast('😅 Copy nahi hua. Screenshot le lo! 📸');
+                });
+            } else {
+                // Fallback
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy');
+                    showToast('✅ Copied! Ab WhatsApp pe bhejo! 📲'); } catch (e) { showToast(
+                        '😅 Copy nahi hua. Screenshot le lo! 📸'); }
+                document.body.removeChild(ta);
+            }
+        }
+
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        function playAgain() {
+            playClick();
+            // Reset everything
+            screen2Answered = false;
+            screen3Answered = false;
+            confettiRunning = false;
+            if (confettiRAF) cancelAnimationFrame(confettiRAF);
+            confettiCanvas.style.display = 'none';
+            confettiParticles = [];
+            popupOverlay.classList.remove('show');
+            popupCallback = null;
+            wrongMsg2.style.display = 'none';
+            btnAglaChallenge.style.display = 'none';
+
+            // Reset all option buttons
+            document.querySelectorAll('.btn-option').forEach(b => {
+                b.disabled = false;
+                b.style.opacity = '1';
+                b.style.pointerEvents = 'auto';
+                b.classList.remove('shake');
+            });
+
+            // Switch to screen 1
+            glassCard.classList.add('card-exit');
+            setTimeout(() => {
+                document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+                screen1.classList.add('active');
+                glassCard.classList.remove('card-exit');
+                glassCard.style.animation = 'none';
+                glassCard.offsetHeight;
+                glassCard.style.animation = 'cardIn 0.6s cubic-bezier(0.22, 0.61, 0.36, 1)';
+                // Restart typing animation
+                startTypingAnimation();
+            }, 300);
+
+            // Small confetti burst for fun
+            setTimeout(() => {
+                spawnConfetti(40);
+                confettiRunning = true;
+                confettiCanvas.style.display = 'block';
+                confettiRAF = requestAnimationFrame(animateConfetti);
+                setTimeout(() => {
+                    confettiRunning = false;
+                    if (confettiRAF) cancelAnimationFrame(confettiRAF);
+                    confettiCanvas.style.display = 'none';
+                    confettiParticles = [];
+                }, 2000);
+            }, 500);
+        }
+
+        // ==================== TYPING ANIMATION ====================
+        const typingTarget = document.getElementById('typingTarget');
+        const fullWarningText =
+            '⚠️ Warning! Sirf asli dost hi aage ja sakte hain. Fake dost aur treat se bhaagne wale log yahin se wapas chale jaayein. 😂';
+
+        function startTypingAnimation() {
+            typingTarget.textContent = '';
+            typingTarget.style.borderRight = '2px solid #fff';
+            let i = 0;
+            const typeInterval = setInterval(() => {
+                if (i < fullWarningText.length) {
+                    typingTarget.textContent += fullWarningText.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(typeInterval);
+                    // Remove cursor after a moment
+                    setTimeout(() => {
+                        typingTarget.style.borderRight = 'none';
+                    }, 1500);
+                }
+            }, 30);
+            // Store interval for cleanup
+            typingTarget._typeInterval = typeInterval;
+        }
+
+        // Start typing on load
+        startTypingAnimation();
+
+        // ==================== KEYBOARD SUPPORT ====================
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (popupOverlay.classList.contains('show')) {
+                    closePopup();
+                }
+            }
+            if (e.key === 'Enter') {
+                if (screen1.classList.contains('active')) {
+                    goToScreen2();
+                } else if (screen2.classList.contains('active') && screen2Answered && btnAglaChallenge.style
+                    .display !== 'none') {
+                    goToScreen3();
+                }
+            }
+        });
+
+        // ==================== INITIAL SETUP ====================
+        console.log('🤝 Happy Friendship Day Prank Ready!');
+        console.log('😂 Sirf asli dost hi aage badhenge!');
+        console.log('💸 Treat ka bill kon bharega? Koi nahi! 🤣');
+        console.log('🏆 World\'s Most Dangerous Friend Certificate awaits!');
+        console.log('❤️ Made with love for all annoying but lovable friends! 🫂');
+    </script>
+</body>
+</html>
